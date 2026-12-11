@@ -1,5 +1,4 @@
-# Query Njord Cloud Data with Viam SDK (TypeScript)
-
+# Query Njord Cloud Data
 This example provides a starting point for retrieving and analysing historical Njord Cloud data programmatically using the Viam SDK.1
 
 ## What This Example Does
