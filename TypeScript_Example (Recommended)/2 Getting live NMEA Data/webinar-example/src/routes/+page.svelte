@@ -35,11 +35,6 @@
         console.log("Resources:");
         console.log(await machine.resourceNames());
 
-        // Example
-        const exampleClient = new VIAM.CameraClient(machine, "Example");
-        const exampleReturnValue = await exampleClient.getImages();
-        console.log("Example getImages return value:", exampleReturnValue);
-
         // Note that the following block is commented out because it may actuate
         // or because its argument semantics are unknown. Use with caution.
         // Example-ptz
