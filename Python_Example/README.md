@@ -16,13 +16,16 @@ pip install -r requirements.txt
 
 ## Create `.env` file
 
-The `.env`file is used to store and load your credentials for accessing the data via the script.
-Create a file with the name `.env` and add the following content including your personal credentials:
+The `.env` file is used to store and load your credentials for accessing the data via the script.
+We have provided an example env file called `.env.example` for you to copy and fill with your details
+
+Create a file with the name `.env` and add the fill it with your keys:
 
 ```
-ORG_ID="<YOUR-ORG-ID>"
-API_KEY_ID="<YOUR-API-KEY-ID>"
-API_KEY_SECRET="<YOUR-API-KEY>"
+API_KEY_SECRET=<your_api_key_secret_here>
+API_KEY_ID=<your_api_key_id_here>
+MACHINE_ADDRESS=<your_machine_address_here>
+ORG_ID=<your_organisation_id_here>
 ```
 
 ## Usage

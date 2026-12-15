@@ -51,6 +51,8 @@ async def main():
     except Exception as e:
         pprint(e)
 
+    await robot_client.close()
+
 
 async def handle_switch_call(robot_client):
 

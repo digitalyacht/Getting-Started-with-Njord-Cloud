@@ -15,7 +15,7 @@ export const Pgns: Record<string, any[]> = {
             labelUnit: null,
         }
     ],
-    '127250': [ // Vessel Heading, free
+    '127250': [ // Vessel Heading
         {
             valueKey: 'Heading',
             labelKey: null,
@@ -39,7 +39,7 @@ export const Pgns: Record<string, any[]> = {
         }
     ],
 
-    '127258': [ // Engine Parameters, Rapid Update
+    '127258': [ // Magnetic Variation
         {
             valueKey: 'Variation',
             labelKey: 'Source',
@@ -48,7 +48,7 @@ export const Pgns: Record<string, any[]> = {
         },
     ],
 
-    '127488': [ // Magnetic Variation
+    '127488': [ // Engine Parameters, Rapid Update
         {
             valueKey: 'Boost Pressure',
             labelKey: null,
@@ -276,7 +276,7 @@ export const Pgns: Record<string, any[]> = {
         },
     ],
 
-    '128267': [ // Water Depth, free
+    '128267': [ // Water Depth
         {
             valueKey: 'Depth',
             labelKey: null,
@@ -285,7 +285,7 @@ export const Pgns: Record<string, any[]> = {
         },
     ],
 
-    '128275': [ // Distance Log, free
+    '128275': [ // Distance Log
         {
             valueKey: 'Log',
             labelKey: null,
@@ -294,7 +294,7 @@ export const Pgns: Record<string, any[]> = {
         },
     ],
 
-    '129025': [ // Position, Rapid Update, free
+    '129025': [ // Position, Rapid Update
         {
             valueKey: 'Latitude',
             labelKey: null,
@@ -309,7 +309,7 @@ export const Pgns: Record<string, any[]> = {
         },
     ],
 
-    '129026': [ // COG & SOG, Rapid Update, free
+    '129026': [ // COG & SOG, Rapid Update
         {
             valueKey: 'COG',
             labelKey: null,
@@ -372,7 +372,7 @@ export const Pgns: Record<string, any[]> = {
         },
     ],
 
-    '130306': [ // Wind Data, free
+    '130306': [ // Wind Data
         {
             valueKey: 'Wind Angle',
             labelKey: null,
