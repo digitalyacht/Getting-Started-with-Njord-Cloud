@@ -37,68 +37,39 @@ async def connectToRobot(api_key, api_key_id, robot_address):
         api_key=api_key,
         api_key_id=api_key_id
     )
-    response = await RobotClient.at_address(robot_address, opts) # entry here probably ends with `.viam.cloud`
+    response = await RobotClient.at_address(robot_address, opts)
     print("connected to robot!")
     return response
-
 
 # Main function
 async def main():
     # setup
-
-    # viam_client = await connect()
-    # data_client = viam_client.data_client
-
-    robot_client = await connectToRobot( "<api_key>" , "<api_key_id>" , "<robot_address>" )
+    robot_client = await connectToRobot( os.getenv("API_KEY_SECRET") , os.getenv("API_KEY_ID") , os.getenv("MACHINE_ADDRESS") )
 
     try:
-        # function exe
-        # await query_data(data_client)
         await handle_switch_call(robot_client)
     except Exception as e:
-        print("ERROR: function execution failed, if you don't an error output then uncomment pprint(e)")
-        # pprint(e)
+        pprint(e)
 
-    # close client
-    viam_client.close()
-
-async def query_data(data_client):
-    # MongoDB "MQL" query
-    my_data = await data_client.tabular_data_by_mql(
-        organization_id=os.getenv("ORG_ID"),
-        # Modify the MQL query here:
-        query=[{"$limit": 2}],
-    )
-    print("MQL query:")
-    pprint(my_data)
-
-    # SQL query
-    my_data = await data_client.tabular_data_by_sql(
-        organization_id=os.getenv("ORG_ID"),
-        # Modify the SQL query here:
-        sql_query="SELECT * FROM readings LIMIT 2",
-    )
-    print("\nSQL query:")
-    pprint(my_data)
 
 async def handle_switch_call(robot_client):
-    generic_component = Generic.from_robot(robot=robot_client, name="send-Switch") # send-Switch may be different on your end
-    command = {"cmd": "test", "data1": 500}
 
-    switch_command = {
+    sender_component = Generic.from_robot(robot=robot_client, name="sender")
+    # NOTE: This will change the state of boat switches && all of this is case sensitive.
+    command = {
         "pgn": 127502,
-        "src": 240,
+        "src": 255,
         "fields" : {
             "Instance": 1,
-            "Switch1": "On",
-            "Switch2": "On",
-            "Switch3": "On",
+            "Switch1": "On", # set switch to on
+            "Switch2": "Off", # set switch to off
+            # "Switch3": "0x11", # no action
         }
     }
-
-    result = await generic_component.do_command(switch_command)
+    print("Sending command...")
+    result = await sender_component.do_command(command)
     print("\nresult:")
-    pprint(result)
+    pprint(result) # we want {'sent': True}
 
 
 if __name__ == "__main__":
