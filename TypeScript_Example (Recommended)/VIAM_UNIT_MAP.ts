@@ -3,6 +3,11 @@ valueKey - What key holds the value
 labelKey - What key holds where the value is from (rarely used)
 customLabelText - Used as a 3rd fallback from more customizable UI
 labelUnit - The units of the value
+labelScalar - The amount that the output is multiplied by
+
+True source for the library:
+https://canboat.github.io/canboat/canboat.html
+
 */
 
 export const Pgns: Record<string, any[]> = {
