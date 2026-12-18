@@ -54,6 +54,7 @@ export const Pgns: Record<string, any[]> = {
             labelKey: null,
             customLabelText: null,
             labelUnit: 'Pa',
+            labelScalar: 100,
         },
         {
             valueKey: 'Speed',
@@ -81,18 +82,21 @@ export const Pgns: Record<string, any[]> = {
             labelKey: null,
             customLabelText: null,
             labelUnit: 'Pa',
+            labelScalar: 100,
         },
         {
             valueKey: 'Fuel Pressure',
             labelKey: null,
             customLabelText: null,
             labelUnit: 'Pa',
+            labelScalar: 100,
         },
         {
             valueKey: 'Oil pressure',
             labelKey: null,
             customLabelText: null,
             labelUnit: 'Pa',
+            labelScalar: 100,
         },
         {
             valueKey: 'Engine Load',
@@ -132,6 +136,7 @@ export const Pgns: Record<string, any[]> = {
             labelKey: null,
             customLabelText: null,
             labelUnit: 'Pa',
+            labelScalar: 100,
         },
         {
             valueKey: 'Oil temperature',
@@ -411,6 +416,7 @@ export const Pgns: Record<string, any[]> = {
             labelKey: 'Source',
             customLabelText: null,
             labelUnit: 'Pa',
+            labelScalar: 100,
         },
     ],
 
